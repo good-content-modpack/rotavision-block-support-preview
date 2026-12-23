@@ -3,7 +3,7 @@ def nativeToken = UUID.randomUUID().toString()
 def nativeDirectory = layout.buildDirectory.dir('gametest/' + nativeToken).get().asFile
 ext.bcNativeGameTestDirectory = nativeDirectory
 minecraft.runs.gameTestServer.workingDirectory(nativeDirectory)
-def expected = project.name == 'better-block-placement-preview' ? 6 :
+def expected = project.name == 'better-block-placement-preview' ? 7 :
         project.name == 'better-rehooked-grappling' ? 4 :
         project.name == 'better-rpg-progression' ? 6 :
         project.findProperty('colonyWithoutBees') == 'true' ? 74 :

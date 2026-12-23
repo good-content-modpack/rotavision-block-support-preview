@@ -6,7 +6,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.BedBlock;
+import net.minecraftforge.fml.ModList;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.StairBlock;
@@ -21,6 +23,22 @@ import xbigellx.realisticphysics.RealisticPhysics;
 @PrefixGameTestTemplate(false)
 public final class SupportPreviewGameTests {
     private SupportPreviewGameTests() {
+    }
+
+    @GameTest(templateNamespace = ModMain.MOD_ID, template = "empty")
+    public static void previewRespectsInstalledPlantingRules(final GameTestHelper helper) {
+        boolean crops = ModList.get().isLoaded("better_bumblezone_crops");
+        boolean bushes = ModList.get().isLoaded("better_wild_fruit_trees");
+        if (PlacementLegality.plantingProhibited(Items.CARROT.getDefaultInstance()) != crops
+                || PlacementLegality.plantingProhibited(Items.POTATO.getDefaultInstance()) != crops
+                || PlacementLegality.plantingProhibited(Items.SWEET_BERRIES.getDefaultInstance()) != bushes) {
+            helper.fail("Food previews must follow the installed crop and bush planting restrictions");
+        } else if (PlacementLegality.plantingProhibited(Items.WHEAT_SEEDS.getDefaultInstance())
+                || PlacementLegality.plantingProhibited(Items.CAKE.getDefaultInstance())) {
+            helper.fail("Planting restrictions must not hide seeds or placeable cake");
+        } else {
+            helper.succeed();
+        }
     }
 
     @GameTest(templateNamespace = ModMain.MOD_ID, template = "empty")
