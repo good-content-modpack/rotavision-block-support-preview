@@ -1,4 +1,4 @@
-# Better Block Placement Preview — playtest qualification inventory
+# RotaVision: Block Support Preview — playtest qualification inventory
 
 Authoring inventory only. **No tests, builds, pack runtime, or client sessions were run for this document.** This checkout's source is not proof of the contents of the staged build-69 binaries; compare artifact provenance before qualifying a candidate. Friends' shared-world playtest has not started.
 
