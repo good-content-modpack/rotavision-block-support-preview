@@ -10,7 +10,7 @@ val modId = property("mod_id") as String
 val modName = property("mod_name") as String
 val modVersion = property("mod_version") as String
 
-group = "com.bettercontent"
+group = "com.goodcontent"
 version = modVersion
 base { archivesName.set(property("artifact_name") as String) }
 
@@ -83,6 +83,6 @@ tasks.register("verifyFast") { group = "verification"; dependsOn(tasks.named("ch
 tasks.register("verifyFull") { group = "verification"; dependsOn(tasks.named("verifyFast")); dependsOn(tasks.named("headlessGameTest")) }
 tasks.withType<JavaCompile>().configureEach { options.release.set(17) }
 
-mixin { add(sourceSets.main.get(), "better_block_placement_preview.refmap.json"); config("better_block_placement_preview.mixins.json") }
+mixin { add(sourceSets.main.get(), "block_support_preview.refmap.json"); config("block_support_preview.mixins.json") }
 
 apply(from = "gradle/native-gametest-fixture.gradle")

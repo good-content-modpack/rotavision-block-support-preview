@@ -7,4 +7,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = "better-block-placement-preview"
+rootProject.name = "rotavision-realistic-block-physics-and-realistic-physics-block-support-preview"
